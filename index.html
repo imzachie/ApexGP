@@ -93,56 +93,66 @@ h2{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(40px,9vw,
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 button.go.alt{background:#2a2f37}
 button.go.alt:hover{background:#3a414c}
-.timing .qrow{display:none}
-.timing.q .qrow{display:flex}
-.qclock{position:absolute;top:calc(var(--gt) + 4px);left:50%;transform:translateX(-50%);background:var(--panel);border-radius:4px;padding:6px 18px;text-align:center;display:grid;gap:1px;backdrop-filter:blur(6px)}
-.qclock small{font-size:10px;letter-spacing:.28em;color:var(--dim);font-weight:700}
-.qclock b{font-family:var(--num);font-weight:800;font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
-.qclock.low b{color:var(--q-red)}
-.qclock.flag b{color:var(--amber)}
-.qcard{position:absolute;left:50%;bottom:var(--gb);width:min(400px,calc(100% - 32px));transform:translateX(-50%);display:grid;background:#0b0b0e;border-radius:4px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.45);animation:qin .45s cubic-bezier(.2,.9,.25,1)}
-@keyframes qin{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}
-.qhead{display:flex;align-items:center;gap:12px;padding:8px 12px;background:#050507;font-weight:700;font-size:18px;letter-spacing:.02em}
-.qhead b{font-family:var(--num);font-size:17px;min-width:1.2em}
+/* Qualifying timing tower and compact live sector graphic. */
+.timing.q{display:none}
+.qtower{position:absolute;top:var(--gt);left:var(--gl);width:min(214px,calc(100vw - 32px));background:#08090c;color:#f4f4f4;border:2px solid #15171c;box-shadow:0 8px 28px rgba(0,0,0,.5);font-family:var(--display);overflow:hidden}
+.qtower[hidden]{display:none}
+.qtower-head{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;background:#050507}
+.qtower-head strong{font:italic 800 18px var(--display);letter-spacing:-.04em;color:#fff}
+.qtower-head strong span{color:#f2f2f2}
+.qtower-head b{font:600 17px var(--num);font-variant-numeric:tabular-nums}
+.qtimer{height:4px;background:#292c31;overflow:hidden}
+.qtimer i{display:block;height:100%;width:100%;background:#ff9a1f;transform-origin:left center;transform:scaleX(1);transition:transform .2s linear}
+.qstandings{display:grid}
+.qrowline{height:22px;display:grid;grid-template-columns:20px 1fr 32px 57px;align-items:center;gap:4px;padding:0 5px;font:700 12px var(--ui);font-variant-numeric:tabular-nums;color:#eee;border-bottom:1px solid rgba(255,255,255,.07)}
+.qrowline:nth-child(even){background:#1d2025}
+.qrowline .rank{font:800 12px var(--num);text-align:center}
+.qrowline .rname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qrowline .rnum{font:800 11px var(--num);text-align:center;padding:2px 0;border-radius:2px;background:#454a53;color:#fff}
+.qrowline .rtime{font:600 10px var(--num);text-align:right;color:#9a9da5}
+.qrowline.top{background:#25282e}
+.qrowline.top .rank,.qrowline.top .rtime{color:#ff463e}
+.qrowline.me{background:rgba(255,184,28,.15);color:#ffca45}
+.qrowline.me .rnum{background:#f2f2f2;color:#101216}
+.qtower-foot{height:21px;background:#f3f3f3;color:#101216;text-align:center;font:800 11px var(--ui);letter-spacing:.04em;padding:3px}
+.qcard{position:absolute;left:50%;bottom:var(--gb);width:min(350px,calc(100% - 32px));transform:translateX(-50%);display:grid;background:#0b0b0e;border-radius:3px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.45);transition:opacity .45s ease,transform .45s ease}
+.qcard[hidden]{display:none}
+.qcard.cancel-out{opacity:0;transform:translate(-50%,18px)}
+.qhead{height:36px;display:flex;align-items:center;gap:10px;padding:5px 10px;background:#050507;font-weight:800;font-size:15px;letter-spacing:.02em}
+.qhead b{font-family:var(--num);font-size:13px;min-width:1.2em}
 .qhead span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qhead em{font-style:normal;font-family:var(--num);font-weight:800;font-size:15px;color:#0b0b0e;background:#f4f4f4;border-radius:3px;padding:3px 10px}
-.qlive{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px 6px;background:#25262b}
-.qfin{display:flex;flex-direction:column;background:#0b0b0e;animation:qflip .5s ease-out}
-.qlast{font-family:var(--num);font-weight:600;font-size:15px;color:#8d9099;font-variant-numeric:tabular-nums}
-.qdelta{font-family:var(--num);font-weight:800;font-size:38px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--q-white);letter-spacing:.01em;white-space:nowrap}
-.qdelta.sm{font-size:22px}
-.qdelta.neg,.qtime.c1{color:var(--q-red)}
-.qdelta.pos,.qtime.c2{color:var(--q-orange)}
-.qdelta.hold{text-shadow:0 0 18px currentColor}
-.qtime{font-family:var(--num);font-weight:800;font-size:40px;text-align:center;padding:8px 0 4px;font-variant-numeric:tabular-nums;color:var(--q-white)}
-.qgap{font-family:var(--num);font-weight:600;font-size:14px;text-align:center;padding:5px 0;background:#2b2530;color:#f4f4f4;font-variant-numeric:tabular-nums}
-@keyframes qflip{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
-.qsect{display:flex;gap:6px;padding:6px 12px 8px;background:#25262b}
-.qsect i{flex:1;height:5px;border-radius:1px;background:rgba(255,255,255,.16)}
+.qhead em{font-style:normal;font-family:var(--num);font-weight:800;font-size:13px;color:#0b0b0e;background:#f4f4f4;border-radius:2px;padding:3px 8px}
+.qlive{height:43px;position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 10px;background:#292b30;overflow:hidden}
+.qvalue{font-family:var(--num);font-weight:600;font-size:18px;line-height:1;font-variant-numeric:tabular-nums;color:#a2a4aa;white-space:nowrap;transition:transform .35s ease,opacity .35s ease}
+.qvalue.sector-time{color:var(--q-white);animation:qsector-in .3s ease}.qvalue.c1{color:var(--q-red)}.qvalue.c2{color:var(--q-orange)}.qvalue.c3{color:var(--q-white)}
+@keyframes qsector-in{from{transform:translateX(14px);opacity:.25}to{transform:translateX(0);opacity:1}}
+.qlive.resulting .qvalue,.qlive.resulting .qdelta{opacity:0;transform:translateY(8px)}
+.qest{transition:transform .28s ease,opacity .28s ease}.qest.slide-out{transform:translateY(100%);opacity:0}
+.qest strong{font:inherit;color:#a2a4aa}.qest strong.c1{color:var(--q-red)}.qest strong.c2{color:var(--q-orange)}
+.qdelta{font-family:var(--num);font-weight:800;font-size:29px;line-height:1;font-variant-numeric:tabular-nums;color:#a2a4aa;letter-spacing:0;white-space:nowrap;transition:transform .35s ease,opacity .35s ease}
+.qdelta.neg{color:var(--q-red)}.qdelta.pos{color:var(--q-orange)}
+.qresult{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;background:#292b30;font:800 21px var(--display);letter-spacing:.08em;transform:translateY(-110%);opacity:0}
+.qresult[hidden]{display:none}
+.qresult.show{animation:qresult-in .35s ease forwards}
+.qresult.out{animation:qresult-out .3s ease forwards}
+.qresult .tag{font-size:19px}.qresult .tag.c1{color:var(--q-red)}.qresult .tag.c2{color:var(--q-orange)}
+.qresult .lapword{color:#a2a4aa}.qresult .lapclock{font:800 21px var(--num);font-variant-numeric:tabular-nums}
+@keyframes qresult-in{to{transform:translateY(0);opacity:1}}
+@keyframes qresult-out{to{transform:translateY(110%);opacity:0}}
+.qsect{height:21px;position:relative;display:flex;gap:4px;padding:4px 10px;background:#292b30}
+.qsect i{flex:1;height:5px;border-radius:1px;background:#505258}
 .qsect i.c1{--c:var(--q-red)}.qsect i.c2{--c:var(--q-orange)}.qsect i.c3{--c:var(--q-white)}.qsect i.c4{--c:#5b5f66}
 .qsect i.done{background:var(--c)}
-.qsect i.live{background:linear-gradient(90deg,var(--c) var(--p,0%),rgba(255,255,255,.16) var(--p,0%))}
-.qsect i.pop{animation:qpop .55s ease-out}
-@keyframes qpop{0%{transform:scaleY(3.4);filter:brightness(1.9)}100%{transform:none;filter:none}}
-.qest{display:flex;justify-content:space-between;align-items:baseline;padding:5px 14px 8px;background:#0b0b0e;font-size:11px;letter-spacing:.2em;color:#8d9099;font-weight:700}
-.qest b{font-family:var(--num);font-size:15px;letter-spacing:.04em;color:var(--q-white);font-variant-numeric:tabular-nums}
-.feed{position:absolute;top:calc(var(--gt) + var(--mapw) + 8px);right:var(--gr);width:230px;display:grid;gap:3px;justify-items:end}
-.feed div{background:var(--panel);border-radius:3px;padding:3px 8px;font-size:12px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap;animation:qfeed .3s ease-out}
-.feed div.p1{color:var(--purple)}
-.feed div.me{color:var(--amber)}
-@keyframes qfeed{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
-#hit{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .55s ease-out;box-shadow:inset 0 0 140px 36px rgba(228,32,44,.7)}
-#hit.on{opacity:1;transition:none}
-.exit{position:absolute;top:var(--gt);right:calc(var(--gr) + var(--mapw) + 8px);pointer-events:auto;font-family:var(--ui);font-weight:700;font-size:11px;letter-spacing:.18em;color:var(--fg);background:var(--panel);border:1px solid #2e343d;border-radius:3px;padding:6px 10px;cursor:pointer}
-.exit:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-@media (min-width:901px){.timing.q #rowLeft{display:none}}
-@media (max-width:900px){
-  .qclock{display:none}
-  .qcard{bottom:auto;top:calc(var(--gt) + 160px)}
-  .feed{display:none}
-  .toast{top:54%}
-}
-@media (max-width:700px){.qdelta{font-size:30px}.qtime{font-size:32px}.qhead{font-size:16px;padding:6px 12px}.qlive{padding:6px 14px 4px}}
+.qsect i.pop{animation:qpop .45s ease-out}
+@keyframes qpop{0%{transform:scaleY(2.2);filter:brightness(1.5)}100%{transform:none;filter:none}}
+.qcancel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#27292e;color:var(--q-red);font:800 13px var(--display);letter-spacing:.13em}
+.qcancel[hidden]{display:none}
+.qest{height:25px;display:flex;justify-content:space-between;align-items:center;padding:4px 10px;background:#0b0b0e;font-size:9px;letter-spacing:.16em;color:#8d9099;font-weight:700}
+.qest[hidden]{display:none}
+.qest b{font-family:var(--num);font-size:12px;letter-spacing:.03em;color:#b6b8bd;font-variant-numeric:tabular-nums}
+.qest b.c1{color:var(--q-red)}.qest b.c2{color:var(--q-orange)}
+@media (max-width:900px){.qcard{bottom:var(--gb);top:auto}.toast{top:54%}}
+@media (max-width:700px){.qcard{width:min(330px,calc(100% - 24px))}.qvalue{font-size:16px}.qdelta{font-size:25px}.qhead{font-size:14px;height:33px}.qtower{width:min(194px,calc(100vw - 24px))}.qrowline{height:20px;grid-template-columns:18px 1fr 28px 53px;font-size:11px}}
 @media (max-width:520px){.modes{grid-template-columns:1fr}}
 .eyebrow{font-size:12px;letter-spacing:.3em;color:var(--red);font-weight:700}
 h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(56px,13vw,112px);line-height:.86;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
@@ -193,14 +203,18 @@ button.go:focus-visible,.pad:focus-visible{outline:3px solid var(--amber);outlin
   <button class="exit" id="exitBtn" title="Exit session (Esc)">EXIT</button>
   <canvas id="map" width="300" height="300"></canvas>
   <div class="lights" id="lights" hidden><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="qclock" id="qclock" hidden><small id="qclockl">QUALIFYING</small><b id="qclockv">10:00</b></div>
-  <div class="feed" id="feed" hidden></div>
+  <div class="qtower" id="qtower" hidden>
+    <div class="qtower-head"><strong>Apex<span>GP</span></strong><b id="qclockv">10:00</b></div>
+    <div class="qtimer"><i id="qprogress"></i></div>
+    <div class="qstandings" id="qstandings"></div>
+    <div class="qtower-foot">#MalaysianGP</div>
+  </div>
+  <div id="feed" hidden></div>
   <div class="qcard" id="qcard" hidden>
     <div class="qhead"><b id="qpos">-</b><span id="qname">A RIDER</span><em id="qnum">7</em></div>
-    <div class="qlive" id="qlive"><span class="qlast" id="qlast">-:--.-</span><span class="qdelta" id="qdelta">--.---</span></div>
-    <div class="qfin" id="qfin" hidden><span class="qtime" id="qtime">0:00.000</span><span class="qgap" id="qgap"></span></div>
-    <div class="qsect" id="qsect"><i></i><i></i><i></i><i></i></div>
-    <div class="qest" id="qest"><span>ESTIMATED</span><b id="qestv">-:--.---</b></div>
+    <div class="qlive" id="qlive"><span class="qvalue" id="qvalue">-:--.---</span><span class="qdelta" id="qdelta">+.---</span><div class="qresult" id="qresult" hidden></div></div>
+    <div class="qsect" id="qsect"><i></i><i></i><i></i><i></i><div class="qcancel" id="qcancel" hidden>LAP CANCELLED</div></div>
+    <div class="qest" id="qest"><span id="qestlabel">ESTIMATED P-</span><b id="qestv">-:--.---</b></div>
   </div>
   <div class="toast" id="toast"></div>
   <div id="touch">
@@ -388,22 +402,7 @@ function fallbackWorld(){ /* only used if the circuit model cannot load */
   ground.position.y=-0.05;
 }
 
-/* sector lines and boards */
-(function(){
-  var lineMat=new THREE.MeshBasicMaterial({color:0xffc94a,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
-  var postMat=new THREE.MeshLambertMaterial({color:0x3a3f47});
-  for(var s=1;s<=3;s++){
-    var i=SB[s],g=new THREE.Group();g.position.set(px[i],py[i],pz[i]);g.rotation.y=Math.atan2(tx[i],tz[i]);
-    var line=new THREE.Mesh(new THREE.PlaneGeometry(HALF*2,0.45),lineMat);line.rotation.x=-Math.PI/2;line.position.y=0.22;g.add(line);
-    var c=mkCanvas(128,64),x=c.getContext('2d');
-    x.fillStyle='#101216';x.fillRect(0,0,128,64);x.fillStyle='#ffc94a';x.fillRect(0,0,128,8);
-    x.fillStyle='#fff';x.font='800 42px Impact,"Arial Narrow",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('S'+s,64,38);
-    var b=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.3),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),side:THREE.DoubleSide}));
-    b.position.set(-(KERB+2),2.7,0);b.rotation.y=Math.PI;g.add(b);
-    var post=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.07,2.7,6),postMat);post.position.set(-(KERB+2),1.35,0);g.add(post);
-    scene.add(g);
-  }
-})();
+/* Sector splits are used for timing only; no extra track-side markers. */
 
 /* barriers */
 (function(){
@@ -756,8 +755,6 @@ var mapBase=mkCanvas(mapC.width,mapC.height);
   g.strokeStyle='rgba(255,255,255,.2)';g.lineWidth=15;g.stroke();
   g.strokeStyle='#eef0f2';g.lineWidth=6;g.stroke();
   var a=mp(px[0],pz[0]);g.fillStyle='#e4202c';g.beginPath();g.arc(a[0],a[1],9,0,6.283);g.fill();
-  g.strokeStyle='#ffc94a';g.lineWidth=4;
-  for(var q2=1;q2<=3;q2++){var jj=SB[q2],cc=mp(px[jj],pz[jj]),nx=lx[jj]*14,nz=lz[jj]*14;g.beginPath();g.moveTo(cc[0]-nx,cc[1]-nz);g.lineTo(cc[0]+nx,cc[1]+nz);g.stroke()}
 })();
 function drawMap(){
   mx.clearRect(0,0,mapC.width,mapC.height);mx.drawImage(mapBase,0,0);
@@ -785,7 +782,7 @@ function setC(el,s){if(el._c!==s){el._c=s;el.className=s}}
 function setStartLabel(){startBtn.textContent=startBtn.disabled?'Loading…':(mode==='qual'?'Start qualifying':'Start race')}
 var MODE_INFO={
   race:'Three laps against 11 riders from a standing start. Wait for the five lights to go out. Contact slows you down and a hard hit puts you on the floor.',
-  qual:'A timed session against 12 rivals. Every lap is timed in four sectors against your best, with a live delta and an estimated lap time. Put the bike outside the white line, or crash, and the lap is deleted. Slower riders are out on track, so avoid contact.'
+  qual:'A timed session against 11 rivals. Every lap is timed in four sectors against your best, with a live delta and an estimated lap time. Put the bike outside the white line, or crash, and the lap is cancelled. Slower riders are out on track, so avoid contact.'
 };
 function setMode(m){
   mode=m;lsSet('apexgp-mode',m);
@@ -826,7 +823,7 @@ function begin(){
   elMenu.hidden=true;elResult.hidden=true;$('hud').hidden=false;
   raceTime=0;lapStart=0;lapNo=1;lastLap=null;elLights.hidden=true;
   elTiming.classList.toggle('q',mode==='qual');
-  $('qclock').hidden=mode!=='qual';elCard.hidden=mode!=='qual';$('feed').hidden=mode!=='qual';$('feed').innerHTML='';
+  $('qtower').hidden=mode!=='qual';elCard.hidden=true;$('feed').hidden=true;$('feed').innerHTML='';
   if(mode==='qual')startQual();else startRace();
 }
 $('start').addEventListener('click',begin);
@@ -910,10 +907,10 @@ function initQual(){
   buildBench();
   var len=QUAL_MIN*60,i,e;
   Q={len:len,remain:len,flag:false,ended:false,best:null,bestTrace:null,pbSec:[Infinity,Infinity,Infinity,Infinity],last:null,
-     lapN:0,cur:null,pos:null,show:null,hold:null,field:[],laps:[],popT:[0,0,0,0]};
-  for(i=0;i<12;i++){
+     lapN:0,cur:null,pos:null,show:null,hold:null,field:[],laps:[],popT:[0,0,0,0],started:false,cancelled:false,cancelT:0,resume:false,lastSectorCol:null,boardSig:''};
+  for(i=0;i<11;i++){
     var base=benchTotal*(1.045+0.011*i)*(1+(Math.random()-.5)*0.004);
-    var f={name:RIVALS[i][0],num:RIVALS[i][1],best:null,ev:[]};
+    var f={name:'NPC'+(i+1),num:RIVALS[i][1],best:null,ev:[]};
     if(String(f.num)===riderNum)f.num=(f.num%99)+1;
     var tA=base*1.5,last=len*0.97;
     var nA=Math.max(1,Math.min(4,Math.floor((last-tA)/(base*1.25))+1));
@@ -930,7 +927,7 @@ function initQual(){
 function startQual(){
   RACE=null;QUAL_MIN=parseInt($('qlen').value,10)||10;lsSet('apexgp-qlen',String(QUAL_MIN));
   placeBike(N-30,16);
-  initQual();spawnNpcs('qual');
+  initQual();spawnNpcs('qual');$('qtower').hidden=false;elCard.hidden=true;
   state='racing';
   elLap.textContent='-';elLast.textContent=fmt(null);elBest.textContent=fmt(null);elCur.textContent=fmt(0);
   toast('QUALIFYING<small>'+QUAL_MIN+' MIN SESSION</small>','go',1800);
@@ -942,6 +939,27 @@ function standings(){
   a.sort(function(x,y){return x.time-y.time});return a;
 }
 function playerRank(){if(Q.best==null)return null;var r=1;Q.field.forEach(function(f){if(f.best!=null&&f.best<Q.best)r++});return r}
+function renderQualBoard(){
+  if(!Q)return;
+  var entries=Q.field.map(function(f,i){return {name:f.name,num:f.num,time:f.best,me:false,order:i}});
+  entries.push({name:riderName,num:riderNum,time:Q.best,me:true,order:99});
+  entries.sort(function(a,b){
+    if(a.time!=null&&b.time!=null)return a.time-b.time||a.order-b.order;
+    if(a.time!=null)return -1;if(b.time!=null)return 1;
+    return a.order-b.order;
+  });
+  var sig=entries.map(function(e,i){return i+':'+e.name+':'+(e.time==null?'':e.time.toFixed(3))}).join('|');
+  if(sig===Q.boardSig)return;Q.boardSig=sig;
+  var box=$('qstandings');box.textContent='';
+  entries.forEach(function(e,i){
+    var row=document.createElement('div');row.className='qrowline'+(i===0&&e.time!=null?' top':'')+(e.me?' me':'');
+    var rank=document.createElement('span');rank.className='rank';rank.textContent=String(i+1);
+    var name=document.createElement('span');name.className='rname';name.textContent=e.name;
+    var num=document.createElement('span');num.className='rnum';num.textContent=String(e.num);
+    var time=document.createElement('span');time.className='rtime';time.textContent=e.time==null?'--:--.-':fmt(e.time);
+    row.appendChild(rank);row.appendChild(name);row.appendChild(num);row.appendChild(time);box.appendChild(row);
+  });
+}
 function addFeed(text,cls){
   var box=$('feed'),d=document.createElement('div');d.textContent=text;if(cls)d.className=cls;
   box.appendChild(d);while(box.children.length>3)box.removeChild(box.firstChild);
@@ -957,7 +975,7 @@ function rivalPost(f,time){
 }
 function rivalsTick(el){Q.field.forEach(function(f){while(f.ev.length&&f.ev[0].t<=el)rivalPost(f,f.ev.shift().time)})}
 function newLap(tc,k){
-  Q.lapN++;Q.hold=null;
+  Q.lapN++;Q.hold=null;Q.lastSectorCol=null;
   Q.cur={t0:tc,base:k*N,s:0,secT0:tc,secT:[0,0,0,0],col:[0,0,0,0],trace:new Float32Array(N+1),tn:1,del:false};
 }
 function finishSector(s,tc){
@@ -967,36 +985,41 @@ function finishSector(s,tc){
     var ref=isFinite(Q.pbSec[s])?Q.pbSec[s]:benchSec[s]*SOFT,rel=st-ref;
     c.col[s]=rel<=0?1:(rel<=Math.max(0.12,ref*0.012)?2:3);
     if(st<Q.pbSec[s])Q.pbSec[s]=st;
-    if(s<3)Q.hold={t:2.6,d:(tc-c.t0)-refAt(refTrace(),SB[s+1])};
+    Q.lastSectorCol=c.col[s];
+    Q.hold={t:2.0,time:st,col:c.col[s],d:(tc-c.t0)-refAt(refTrace(),SB[s+1])};
   }
-  Q.popT[s]=0.55;c.secT0=tc;c.s=s+1;
+  Q.popT[s]=0.45;c.secT0=tc;c.s=s+1;
 }
 function completeLap(tc){
   var c=Q.cur;c.trace[N]=tc-c.t0;
   finishSector(3,tc);
   var lt=tc-c.t0;
-  if(c.del){Q.show=null;return}
+  if(c.del){Q.show=null;Q.cancelled=true;Q.cancelT=Math.max(Q.cancelT,0.85);return}
   var prev=Q.best,fast=null;
   Q.field.forEach(function(f){if(f.best!=null&&(fast==null||f.best<fast))fast=f.best});
-  if(prev!=null&&(fast==null||prev<fast))fast=prev;
+  var isFastest=fast==null||lt<fast;
   var isBest=prev==null||lt<prev;
   Q.last=lt;Q.laps.push(lt);
   if(isBest){Q.best=lt;Q.bestTrace=c.trace}
   Q.pos=playerRank();
-  Q.show={t:5,time:lt,col:isBest?1:2,gap:fast==null?'FIRST TIME SET':fdelta(lt-fast),sect:c.col.slice()};
-  addFeed('P'+Q.pos+' '+riderName+' '+fmt(lt),'me');
-  toast(isBest?'PERSONAL BEST<small>'+fmt(lt)+' · P'+Q.pos+'</small>':'LAP TIME<small>'+fmt(lt)+'</small>',isBest?'good':'',2200);
+  Q.show={t:2.35,time:lt,col:isFastest?1:2,fastest:isFastest,stage:0,stageT:0.7};
+  Q.hold=null;Q.lastSectorCol=isFastest?1:2;Q.boardSig='';
+  renderQualBoard();
+
 }
 function deleteLap(reason){
   var c=Q&&Q.cur;if(!c||c.del)return;
   c.del=true;for(var j=c.s;j<4;j++)c.col[j]=4;
-  Q.hold=null;Q.show=null;
-  toast('LAP TIME DELETED<small>'+reason+'</small>','bad',2200);
+  Q.hold=null;Q.show=null;Q.cancelled=true;Q.cancelT=1.05;
+
 }
 function qLine(k,tc){
   if(Q.cur){completeLap(tc);Q.cur=null}
   if(Q.flag){endQual(false);return}
-  newLap(tc,k);
+  Q.started=true;newLap(tc,k);
+  if(Q.cancelT<=0){Q.cancelled=false;Q.resume=false;elCard.classList.remove('cancel-out')}
+  else Q.resume=true;
+  elCard.hidden=false;
 }
 function qAdvance(pp,pr,t0,t1){
   var c=Q.cur,kk;
@@ -1017,50 +1040,59 @@ function endQual(early){
 }
 function qFrame(dt){
   if(!Q)return;
-  var c=Q.cur,i;
+  var c=Q.cur,i,cl=$('qclockv'),board=$('qtower');
   if(state==='racing'&&!Q.ended){
-    if(!Q.flag){
-      Q.remain-=dt;
-      if(Q.remain<=0){Q.remain=0;Q.flag=true;rivalsTick(Infinity);toast('CHEQUERED FLAG<small>FINISH YOUR LAP</small>','',2600)}
-    }
+    if(!Q.flag){Q.remain-=dt;if(Q.remain<=0){Q.remain=0;Q.flag=true;rivalsTick(Infinity);toast('CHEQUERED FLAG<small>FINISH YOUR LAP</small>','',2600)}}
     rivalsTick(Q.len-Q.remain);
   }
-  var cl=$('qclock');setC(cl,'qclock'+(Q.flag?' flag':(Q.remain<60?' low':'')));
-  setT($('qclockv'),mmss(Q.remain));setT($('qclockl'),Q.flag?'FINAL LAP':'QUALIFYING');setT($('left'),mmss(Q.remain));
+  setT(cl,mmss(Q.remain));
+  $('qprogress').style.transform='scaleX('+Math.max(0,Math.min(1,Q.remain/Q.len))+')';
+  board.hidden=mode!=='qual';
+  if(Q.cancelT>0){Q.cancelT-=dt;if(Q.cancelT<=0){Q.cancelT=0;elCard.classList.remove('cancel-out');if(Q.resume){Q.cancelled=false;Q.resume=false}}}
   setT(elLap,c?String(Q.lapN):'-');
-  setT(elCur,c?fmt(raceTime-c.t0):fmt(0));setT(elLast,fmt(Q.last));setT(elBest,fmt(Q.best));
-  setT($('posv'),Q.pos?'P'+Q.pos+'/'+(Q.field.length+1):'--');
+  setT(elCur,c?fmt(raceTime-c.t0):fmt(0));
+  Q.pos=playerRank();setT($('posv'),Q.pos?'P'+Q.pos+'/'+(Q.field.length+1):'--');
   setT($('qpos'),Q.pos?String(Q.pos):'-');
-  var fin=!!(Q.show&&Q.show.t>0);
-  if(fin)Q.show.t-=dt;
-  $('qlive').hidden=fin;$('qest').hidden=fin;$('qfin').hidden=!fin;
-  var tr=refTrace(),lp=c?progMax-c.base:0;
-  if(fin){
-    setT($('qtime'),fmt(Q.show.time));setC($('qtime'),'qtime c'+Q.show.col);setT($('qgap'),Q.show.gap);
-  }else{
-    var dtxt='--.---',dcls='qdelta',est=fmt(null);
-    setT($('qlast'),fmt1(Q.last));
-    if(c&&c.del){dtxt='DELETED';est='DELETED';dcls+=' sm'}
-    else if(c){
-      var d=(raceTime-c.t0)-refAt(tr,lp),refTotal=Q.best!=null?Q.best:benchTotal*SOFT;
-      dtxt=fdelta(d);dcls+=d<0?' neg':(d>0?' pos':'');est=fmt(refTotal+d);
-      if(Q.hold&&Q.hold.t>0){Q.hold.t-=dt;dtxt=fdelta(Q.hold.d);dcls='qdelta hold'+(Q.hold.d<0?' neg':' pos')}
-    }
-    setT($('qdelta'),dtxt);setC($('qdelta'),dcls);setT($('qestv'),est);
-  }
-  for(i=0;i<4;i++){
-    var cls='',el=qsEls[i];
-    if(fin)cls='done c'+Q.show.sect[i];
-    else if(c){
-      if(i<c.s||c.del)cls='done c'+c.col[i];
-      else if(i===c.s){
-        var a=refAt(tr,lp)-refAt(tr,SB[i]),rel=(raceTime-c.secT0)-a;
-        cls='live c'+(rel<=0?1:(rel<=Math.max(0.12,0.012*a)?2:3));
-        el.style.setProperty('--p',Math.max(0,Math.min(100,(lp-SB[i])/(SB[i+1]-SB[i])*100)).toFixed(1)+'%');
+  renderQualBoard();
+  elCard.hidden=!Q.started||(Q.cancelled&&Q.cancelT<=0);
+  elCard.classList.toggle('cancel-out',Q.cancelled&&Q.cancelT>0);
+  $('qcancel').hidden=!(Q.cancelled&&Q.cancelT>0);
+  if(Q.cancelT>0&&Q.cancelled){$('qvalue').textContent='';$('qdelta').textContent='';$('qest').hidden=true}
+  else{
+    var tr=refTrace(),lp=c?progMax-c.base:0;
+    var delta=0,est=fmt(null),hasTiming=!!(c&&!c.del),qv=$('qvalue'),qd=$('qdelta'),qe=$('qest'),qres=$('qresult');
+    if(hasTiming){delta=(raceTime-c.t0)-refAt(tr,lp);var refTotal=Q.best!=null?Q.best:benchTotal*SOFT;est=fmt(refTotal+delta)}
+    var resultActive=!!Q.show;
+    if(resultActive){
+      var sh=Q.show;sh.t-=dt;sh.stageT-=dt;
+      if(sh.stageT<=0&&sh.stage<2){sh.stage++;sh.stageT=sh.stage===1?0.38:1.25}
+      if(sh.t<=0){Q.show=null;resultActive=false;qres.className='qresult out';setTimeout(function(){qres.hidden=true;qres.className='qresult'},300)}
+      else{
+        var label=sh.stage===0?(sh.fastest?'FASTEST':'BEST'):(sh.stage===1?'LAP':fmt(sh.time));
+        var html=sh.stage<2?'<span class="tag c'+sh.col+'">'+label+'</span>':'<span class="tag c'+sh.col+'">'+fmt(sh.time)+'</span>';
+        if(qres.innerHTML!==html){qres.innerHTML=html;qres.hidden=false;qres.className='qresult';void qres.offsetWidth;qres.classList.add('show')}
       }
     }
-    if(Q.popT[i]>0){Q.popT[i]-=dt;cls+=' pop'}
-    setC(el,cls);
+    $('qlive').classList.toggle('resulting',resultActive);
+    if(!resultActive){qres.hidden=true;qres.className='qresult';qres.innerHTML='';
+      var hold=Q.hold&&Q.hold.t>0;
+      qe.classList.toggle('slide-out',!!hold);
+      if(hold){Q.hold.t-=dt;qv.textContent=fmt(Q.hold.time);qv.className='qvalue sector-time c'+Q.hold.col}
+      else{qv.textContent=hasTiming?fmt(raceTime-c.t0):'-:--.---';qv.className='qvalue'}
+      qd.textContent=hasTiming?fdelta(delta):'+.---';qd.className='qdelta'+(hasTiming&&delta<0?' neg':(hasTiming&&delta>0?' pos':''));
+      var slow=(Q.lastSectorCol===3)||(c&&c.del);
+      qe.hidden=slow;
+      $('qestlabel').innerHTML='ESTIMATED <strong class="'+(Q.lastSectorCol===1?'c1':(Q.lastSectorCol===2?'c2':''))+'">P'+(Q.pos||'-')+'</strong>';
+      $('qestv').textContent=est;
+      $('qestv').className='';
+      if(!hasTiming&&!Q.lastSectorCol)qe.hidden=true;
+    }
+    for(i=0;i<4;i++){
+      var el=qsEls[i],cls='';
+      if(c){if(i<c.s||c.del)cls='done c'+(c.col[i]||4)}
+      if(Q.popT[i]>0){Q.popT[i]-=dt;cls+=' pop'}
+      setC(el,cls);
+    }
   }
 }
 
@@ -1168,7 +1200,7 @@ function startCrash(side){
   if(crashT>0)return;
   crashT=2.6;crashSide=side||1;steer=0;
   kick(1.6);flash();
-  if(mode==='qual'&&Q){deleteLap('CRASH');toast('CRASH<small>LAP TIME DELETED</small>','bad',2000)}
+  if(mode==='qual'&&Q){deleteLap('CRASH');toast('CRASH','bad',800)}
   else toast('CRASH','bad',1800);
 }
 
@@ -1232,7 +1264,7 @@ function npcPose(n){
 function clearNpcs(){npcN=0;NPCS.forEach(function(n){n.root.visible=false})}
 function spawnNpcs(kind){
   buildBench();
-  var cnt=kind==='race'?11:6,i,n,slots=[];
+  var cnt=kind==='race'?11:11,i,n,slots=[];
   while(NPCS.length<cnt)NPCS.push(makeNpc(NPCS.length));
   npcN=cnt;
   for(i=0;i<12;i++)if(i!==PLAYER_SLOT)slots.push(i);
