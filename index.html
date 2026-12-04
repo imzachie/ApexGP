@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Apex GP</title>
+<title>ApexGP</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +44,9 @@ body{
 .timing .v{font-family:var(--display);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .timing .big .v{font-size:30px;font-weight:800}
 .timing .best{color:var(--purple)}
-#map{position:absolute;top:var(--gt);right:var(--gr);width:var(--mapw);height:var(--mapw);background:var(--panel);border-radius:4px}
+#map{position:absolute;top:var(--gt);right:var(--gr);width:var(--mapw);height:var(--mapw);background:var(--panel);border-radius:4px;z-index:5}
+.exit{position:absolute;top:var(--gt);right:calc(var(--gr) + var(--mapw) + 8px);z-index:20;pointer-events:auto;font-family:var(--ui);font-weight:700;font-size:11px;letter-spacing:.18em;color:var(--fg);background:var(--panel);border:1px solid #2e343d;border-radius:3px;padding:6px 10px;cursor:pointer}
+.exit:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .speedo{position:absolute;right:var(--gr);bottom:var(--gb);display:grid;justify-items:end;gap:4px}
 .speedo .row{display:flex;align-items:flex-end;gap:12px}
 .gear{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;color:var(--amber);min-width:34px;text-align:center}
@@ -95,7 +97,7 @@ button.go.alt{background:#2a2f37}
 button.go.alt:hover{background:#3a414c}
 /* Qualifying timing tower and compact live sector graphic. */
 .timing.q{display:none}
-.qtower{position:absolute;top:var(--gt);left:var(--gl);width:min(214px,calc(100vw - 32px));background:#08090c;color:#f4f4f4;border:2px solid #15171c;box-shadow:0 8px 28px rgba(0,0,0,.5);font-family:var(--display);overflow:hidden}
+.qtower{position:absolute;top:var(--gt);left:var(--gl);z-index:8;width:min(214px,calc(100vw - 32px));background:#08090c;color:#f4f4f4;border:2px solid #15171c;box-shadow:0 8px 28px rgba(0,0,0,.5);font-family:var(--display);overflow:hidden}
 .qtower[hidden]{display:none}
 .qtower-head{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;background:#050507}
 .qtower-head strong{font:italic 800 18px var(--display);letter-spacing:-.04em;color:#fff}
@@ -115,7 +117,7 @@ button.go.alt:hover{background:#3a414c}
 .qrowline.me{background:rgba(255,184,28,.15);color:#ffca45}
 .qrowline.me .rnum{background:#f2f2f2;color:#101216}
 .qtower-foot{height:21px;background:#f3f3f3;color:#101216;text-align:center;font:800 11px var(--ui);letter-spacing:.04em;padding:3px}
-.qcard{position:absolute;left:50%;bottom:var(--gb);width:min(350px,calc(100% - 32px));transform:translateX(-50%);display:grid;background:#0b0b0e;border-radius:3px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.45);transition:opacity .45s ease,transform .45s ease}
+.qcard{position:absolute;left:50%;bottom:0;z-index:8;width:min(350px,calc(100% - 32px));transform:translateX(-50%);display:grid;background:#0b0b0e;border-radius:3px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.45);transition:opacity .45s ease,transform .45s ease}
 .qcard[hidden]{display:none}
 .qcard.cancel-out{opacity:0;transform:translate(-50%,18px)}
 .qhead{height:36px;display:flex;align-items:center;gap:10px;padding:5px 10px;background:#050507;font-weight:800;font-size:15px;letter-spacing:.02em}
@@ -151,7 +153,7 @@ button.go.alt:hover{background:#3a414c}
 .qest[hidden]{display:none}
 .qest b{font-family:var(--num);font-size:12px;letter-spacing:.03em;color:#b6b8bd;font-variant-numeric:tabular-nums}
 .qest b.c1{color:var(--q-red)}.qest b.c2{color:var(--q-orange)}
-@media (max-width:900px){.qcard{bottom:var(--gb);top:auto}.toast{top:54%}}
+@media (max-width:900px){.qcard{bottom:0;top:auto}.toast{top:54%}}
 @media (max-width:700px){.qcard{width:min(330px,calc(100% - 24px))}.qvalue{font-size:16px}.qdelta{font-size:25px}.qhead{font-size:14px;height:33px}.qtower{width:min(194px,calc(100vw - 24px))}.qrowline{height:20px;grid-template-columns:18px 1fr 28px 53px;font-size:11px}}
 @media (max-width:520px){.modes{grid-template-columns:1fr}}
 .eyebrow{font-size:12px;letter-spacing:.3em;color:var(--red);font-weight:700}
@@ -232,7 +234,7 @@ button.go:focus-visible,.pad:focus-visible{outline:3px solid var(--amber);outlin
 <div id="menu">
   <div class="card">
     <div class="eyebrow" id="eyebrow">TIME ATTACK &middot; SEPANG INTERNATIONAL CIRCUIT</div>
-    <h1>Apex <span>GP</span></h1>
+    <h1>Apex<span>GP</span></h1>
     <div class="modes" role="radiogroup" aria-label="Session type">
       <button class="mode on" id="mRace" role="radio" aria-checked="true"><b>Race</b><span>3 laps against 11 riders from a five-light start.</span></button>
       <button class="mode" id="mQual" role="radio" aria-checked="false"><b>Qualifying</b><span>Timed session. Four sectors, live delta, estimated lap.</span></button>
@@ -278,10 +280,12 @@ var $=function(id){return document.getElementById(id)};
 
 /* ---------- renderer / scene ---------- */
 var canvas=$('gl');
-var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+var coarsePointer=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches;
+var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:!coarsePointer,powerPreference:'high-performance'});
+var renderScale=Math.min(window.devicePixelRatio||1,coarsePointer?1:1.25);
+renderer.setPixelRatio(renderScale);
+/* Avoid per-frame shadow-map passes; the bundled circuit has 98 textured mesh groups. */
+renderer.shadowMap.enabled=false;
 var scene=new THREE.Scene();
 var HORIZON=0xbcd3e6;
 (function(){
@@ -295,7 +299,7 @@ scene.fog=new THREE.Fog(HORIZON,320,1700);
 var camera=new THREE.PerspectiveCamera(64,1,0.3,4500);
 var hemi=new THREE.HemisphereLight(0xdfeeff,0x4c5b3a,0.85);scene.add(hemi);
 var sun=new THREE.DirectionalLight(0xfff1d6,1.05);
-sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+sun.castShadow=false;
 var sc=sun.shadow.camera;sc.left=-22;sc.right=22;sc.top=22;sc.bottom=-22;sc.near=1;sc.far=200;
 sun.shadow.bias=-0.0006;
 scene.add(sun);scene.add(sun.target);
@@ -1239,20 +1243,14 @@ function makeNpc(i){
   var root=new THREE.Group();root.rotation.order='YXZ';
   var look=NPC_LOOKS[i%NPC_LOOKS.length];
   var low=makeLowBike(look[0]);root.add(low);root.add(makeRider(look[0],look[1]));
-  low.visible=!bikeModel; /* the simple bike is only a fallback if the Ducati model failed to load */
+  low.visible=true; /* NPCs use low-poly bikes so the full player model does not multiply draw calls. */
   var tc=mkCanvas(64,40),tex=new THREE.CanvasTexture(tc);
   var tag=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthWrite:false,fog:false}));
   tag.scale.set(0.7,0.44,1);tag.position.set(0,2.1,0);root.add(tag);
   root.traverse(function(o){if(o.isMesh)o.castShadow=false});
   scene.add(root);root.visible=false;
   var n={root:root,low:low,full:null,fw:null,tag:tag,tc:tc,tex:tex,shad:false,x:0,z:0,h:0,th:0,i:0};
-  attachFull(n);
   return n;
-}
-function attachFull(n){
-  if(!bikeModel||n.full)return;
-  n.full=bikeModel.clone(true);n.full.visible=true;n.root.add(n.full);n.low.visible=false;
-  n.fw=[n.full.getObjectByName('wheel_front'),n.full.getObjectByName('wheel_rear')];
 }
 function npcPose(n){
   var si=Math.floor(n.s),fr=n.s-si,i=((si%N)+N)%N,j=(i+1)%N;
@@ -1331,18 +1329,14 @@ function npcUpdate(dt){
 }
 function npcRender(dt){
   for(var k=0;k<npcN;k++){
-    var n=NPCS[k];npcPose(n);
-    var dx=n.x-pos.x,dz=n.z-pos.z,d2=dx*dx+dz*dz,show=d2<380*380;
+    var n=NPCS[k];
+    var dx=n.x-pos.x,dz=n.z-pos.z,d2=dx*dx+dz*dz,show=d2<300*300;
     var cdx=n.x-camera.position.x,cdz=n.z-camera.position.z;
     show=show&&(cdx*cdx+cdz*cdz>9);
     n.root.visible=show;if(!show)continue;
-    var useFull=!!n.full;
-    var sh=d2<35*35;
-    if(sh!==n.shad){n.shad=sh;n.root.traverse(function(o){if(o.isMesh)o.castShadow=sh})}
-    n.tag.visible=d2<3600&&d2>100;
+    n.tag.visible=d2<2500&&d2>100;
     n.root.position.set(n.x,gY(n.x,n.z,n.i)+(n.crash>0?0.18:0.06),n.z);
     n.root.rotation.y=n.h;n.root.rotation.z=-n.lean;
-    if(useFull&&n.fw&&n.fw[0]&&n.fw[1]){var w=n.sp*dt/0.3;n.fw[0].rotation.x+=w;n.fw[1].rotation.x+=w}
   }
 }
 function collideNpcs(dt){
@@ -1489,9 +1483,17 @@ function updateCamera(dt,t){
 }
 
 /* ---------- main loop ---------- */
-var lastT=performance.now(),clock=0,kmhShown=-1,gearShown='',mapT=0;
+var lastT=performance.now(),clock=0,kmhShown=-1,gearShown='',mapT=0,perfElapsed=0,perfFrames=0,autoReduced=renderScale<=1;
 function frame(now){
-  var dt=Math.min(0.05,(now-lastT)/1000);lastT=now;clock+=dt;
+  if(now-lastT<1000/60){requestAnimationFrame(frame);return}
+  var elapsed=Math.max(0,(now-lastT)/1000),dt=Math.min(0.05,elapsed);lastT=now;clock+=dt;
+  perfElapsed+=elapsed;perfFrames++;
+  if(!autoReduced&&perfElapsed>=2.5){
+    if(perfFrames/perfElapsed<42){
+      renderScale=1;renderer.setPixelRatio(renderScale);renderer.setSize(window.innerWidth,window.innerHeight,false);autoReduced=true;
+    }
+    perfElapsed=0;perfFrames=0;
+  }
   if(state==='countdown'){
     cdT+=dt;
     var on=Math.max(0,Math.min(5,Math.floor((cdT-0.6)/0.8)+1));
